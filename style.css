@@ -1,0 +1,83 @@
+body {
+    font-family: sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: #333;
+}
+
+.container {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* --- NOVOS ESTILOS (Para esta atividade) --- */
+
+/* Estilo do Card de Produto */
+.card-produto {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    /* Removido o width fixo de 220px para permitir expansão */
+    width: 220px; /* Mantido o width para manter o layout inicial */
+    text-align: left;
+    overflow: hidden; 
+    
+    /* Define uma altura mínima e permite transição suave */
+    height: 300px; /* Altura inicial (imagem + info) */
+    transition: transform 0.2s, height 0.3s ease-in-out, box-shadow 0.2s;
+    cursor: pointer; /* Indica que é clicável */
+}
+
+/* Estado Expandido */
+.card-produto.expandido {
+    height: 400px; /* Nova altura ao ser clicado, ajuste conforme o tamanho da descrição */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.card-produto:hover {
+    transform: translateY(-20px); /* Efeito de flutuar */
+}
+
+.produto-imagem {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; 
+}
+
+/* Adicionado o container para as infos de texto */
+.produto-info {
+    padding: 1rem;
+}
+
+.produto-nome {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0 0 0.5rem 0;
+    color: #333;
+}
+
+.produto-preco {
+    font-size: 1.1rem;
+    color: #28a745; 
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+/* Estilo para a nova descrição */
+.produto-descricao {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
